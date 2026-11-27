@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "bb-skills-manager",
+  "name": "BBSkills Manager",
+  "version": "0.1.0",
+  "description": "Quản lý và gắn skill từ thư viện BBSkills cho các Orca bots qua NTFS Junction an toàn.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    { "kind": "settings:own" },
+    { "kind": "storage:own" },
+    { "kind": "notifications:show" }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "skills-manager",
+        "title": "BBSkills Manager",
+        "icon": "layers",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "settings": [
+      {
+        "key": "bbskillsPath",
+        "type": "string",
+        "default": "D:\\BoCao\\DevUp\\BBSkills",
+        "title": "BBSkills Library Path",
+        "description": "Đường dẫn thư mục gốc của thư viện BBSkills."
+      },
+      {
+        "key": "botsRoot",
+        "type": "string",
+        "default": "",
+        "placeholder": "Default: ~/.orca/bots",
+        "title": "Orca Bots Directory",
+        "description": "Thư mục chứa các Orca bots (để trống để dùng ~/.orca/bots)."
+      },
+      {
+        "key": "showIncompleteFolders",
+        "type": "boolean",
+        "default": false,
+        "title": "Show folders without SKILL.md",
+        "description": "Hiển thị các thư mục tài nguyên hoặc khung chưa có SKILL.md."
+      }
+    ]
+  }
+}
